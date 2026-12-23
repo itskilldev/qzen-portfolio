@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quratulain | Python, AI/ML & Backend Developer</title>
+<meta name="description" content="Portfolio of Quratulain, Python Developer, AI/ML Developer and Backend Developer based in Lahore, Pakistan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1f2466;
+  --indigo:#3b3f9e;
+  --lavender:#e6e8f6;
+  --soft:#f4f5fb;
+  --text:#2b2d4a;
+  --muted:#6a6d8f;
+  --white:#ffffff;
+  --accent:#6c72d9;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(31,36,102,.10);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:var(--text);background:var(--white);line-height:1.65}
+h1,h2,h3{line-height:1.2}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+.container{width:min(1100px,92%);margin:auto}
+section{padding:90px 0}
+.section-title{font-family:'Playfair Display',serif;font-size:2.1rem;color:var(--navy);margin-bottom:8px}
+.section-sub{color:var(--muted);margin-bottom:40px}
+.bar{width:60px;height:4px;background:var(--indigo);border-radius:4px;margin-bottom:16px}
+
+/* NAV */
+header{position:fixed;top:0;left:0;width:100%;z-index:100;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--lavender)}
+nav{display:flex;justify-content:space-between;align-items:center;height:70px}
+.logo{font-family:'Playfair Display',serif;font-weight:700;font-size:1.4rem;color:var(--navy);letter-spacing:1px}
+.nav-links{display:flex;gap:28px;font-size:.92rem;font-weight:500}
+.nav-links a{color:var(--text);position:relative;padding:4px 0}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;background:var(--indigo);transition:.3s}
+.nav-links a:hover::after{width:100%}
+.menu-btn{display:none;background:none;border:0;font-size:1.7rem;color:var(--navy);cursor:pointer}
+
+/* HERO */
+.hero{padding-top:150px;background:linear-gradient(135deg,var(--soft) 0%,var(--lavender) 100%)}
+.hero-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:50px;align-items:center}
+.hero small{color:var(--indigo);font-weight:600;letter-spacing:2px;text-transform:uppercase}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.6rem,6vw,4.4rem);color:var(--navy);margin:10px 0}
+.hero h2{font-size:1.2rem;font-weight:500;color:var(--indigo);margin-bottom:20px}
+.hero p{color:var(--muted);max-width:540px;margin-bottom:30px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 28px;border-radius:50px;font-weight:600;font-size:.95rem;transition:.3s;cursor:pointer;border:2px solid var(--indigo)}
+.btn-primary{background:var(--indigo);color:#fff}
+.btn-primary:hover{background:var(--navy);border-color:var(--navy);transform:translateY(-2px)}
+.btn-outline{color:var(--indigo)}
+.btn-outline:hover{background:var(--indigo);color:#fff;transform:translateY(-2px)}
+.photo-wrap{display:flex;justify-content:center}
+.photo{width:300px;height:300px;border-radius:50%;border:6px solid #fff;outline:3px solid var(--accent);box-shadow:var(--shadow);overflow:hidden;background:var(--lavender);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:5rem;color:var(--indigo)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.stats{display:flex;gap:34px;margin-top:40px;flex-wrap:wrap}
+.stat b{display:block;font-size:1.8rem;color:var(--navy);font-family:'Playfair Display',serif}
+.stat span{font-size:.85rem;color:var(--muted)}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:50px}
+.about p{margin-bottom:16px;color:var(--text)}
+.info-card{background:var(--soft);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+.info-card li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--lavender);font-size:.95rem}
+.info-card li:last-child{border:0}
+.info-card li strong{min-width:90px;color:var(--navy)}
+
+/* SKILLS */
+.skills{background:var(--soft)}
+.skill-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-bottom:50px}
+.card{background:#fff;border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);transition:.3s;border-top:4px solid var(--indigo)}
+.card:hover{transform:translateY(-6px)}
+.card h3{font-size:1.05rem;color:var(--navy);margin-bottom:12px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{background:var(--lavender);color:var(--indigo);padding:5px 12px;border-radius:50px;font-size:.8rem;font-weight:500}
+.expertise{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px 50px}
+.bar-row .top{display:flex;justify-content:space-between;font-size:.92rem;margin-bottom:6px;font-weight:500}
+.track{height:9px;background:var(--lavender);border-radius:10px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--navy),var(--accent));border-radius:10px;transition:width 1.4s ease}
+
+/* EXPERIENCE */
+.timeline{position:relative;padding-left:34px;border-left:3px solid var(--lavender)}
+.job{position:relative;margin-bottom:40px;background:#fff;padding:26px;border-radius:var(--radius);box-shadow:var(--shadow)}
+.job::before{content:"";position:absolute;left:-46px;top:30px;width:16px;height:16px;border-radius:50%;background:var(--indigo);border:4px solid #fff;box-shadow:0 0 0 2px var(--indigo)}
+.job h3{color:var(--navy);font-size:1.15rem}
+.job .org{color:var(--indigo);font-weight:500;margin-bottom:12px}
+.job li{position:relative;padding-left:20px;margin-bottom:6px;font-size:.95rem}
+.job li::before{content:"▹";position:absolute;left:0;color:var(--indigo)}
+
+/* PROJECTS */
+.projects{background:var(--soft)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.filter{padding:8px 20px;border-radius:50px;border:2px solid var(--indigo);background:transparent;color:var(--indigo);font-weight:600;cursor:pointer;transition:.3s;font-family:inherit}
+.filter.active,.filter:hover{background:var(--indigo);color:#fff}
+.project-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}
+.project{background:#fff;border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);transition:.3s;display:flex;flex-direction:column;position:relative}
+.project:hover{transform:translateY(-6px)}
+.num{position:absolute;top:20px;right:22px;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:600}
+.project h3{color:var(--navy);font-size:1.1rem;margin-bottom:10px;padding-right:44px}
+.project p{font-size:.93rem;color:var(--muted);margin-bottom:12px}
+.project .feat{font-size:.85rem;color:var(--text);margin-bottom:14px}
+.project .tags{margin-top:auto}
+.badge{display:inline-block;background:#f0f0f6;border:1px solid #c9cbe6;color:var(--navy);font-size:.78rem;padding:4px 12px;border-radius:50px;margin-bottom:12px;font-weight:600;width:fit-content}
+.hidden{display:none}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px dashed var(--lavender)}
+.plink{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:50px;font-size:.82rem;font-weight:600;transition:.3s;border:2px solid var(--indigo)}
+.plink.live{background:var(--indigo);color:#fff}
+.plink.live:hover{background:var(--navy);border-color:var(--navy)}
+.plink.code{color:var(--indigo)}
+.plink.code:hover{background:var(--indigo);color:#fff}
+
+/* BADGES */
+.badge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-bottom:30px}
+.badge-card{background:#fff;border:1px solid var(--lavender);border-radius:var(--radius);padding:26px;text-align:center;box-shadow:var(--shadow);transition:.3s;display:flex;flex-direction:column;align-items:center}
+.badge-card:hover{transform:translateY(-6px)}
+.badge-img{width:150px;height:150px;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.badge-img img{max-width:100%;max-height:100%;object-fit:contain}
+.badge-fallback{width:150px;height:110px;border-radius:12px;background:var(--lavender);display:flex;align-items:center;justify-content:center;font-size:2.6rem}
+.badge-card h3{font-size:1.02rem;color:var(--navy);margin-bottom:4px}
+.badge-card .issuer{color:var(--indigo);font-weight:500;font-size:.92rem}
+.badge-card .issued{color:var(--muted);font-size:.85rem;margin:6px 0 14px}
+.badge-card .plink{margin-top:auto}
+.center{text-align:center}
+
+/* EDU */
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.edu-item{background:#fff;border-left:4px solid var(--indigo);padding:16px 20px;border-radius:10px;box-shadow:var(--shadow);margin-bottom:16px}
+.edu-item h4{color:var(--navy)}
+.edu-item span{font-size:.88rem;color:var(--muted)}
+.cert-list li{position:relative;padding:12px 16px 12px 40px;background:var(--soft);border-radius:10px;margin-bottom:10px;font-size:.93rem}
+.cert-list li::before{content:"★";position:absolute;left:14px;color:var(--indigo)}
+.sub-title{font-size:1.3rem;color:var(--navy);margin-bottom:20px;font-family:'Playfair Display',serif}
+
+/* CONTACT */
+.contact{background:linear-gradient(135deg,var(--navy),var(--indigo));color:#fff}
+.contact .section-title{color:#fff}
+.contact .bar{background:#fff}
+.contact .section-sub{color:#d6d8f5}
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:50px}
+.contact-list li{margin-bottom:18px;display:flex;gap:14px;align-items:center}
+.contact-list .ic{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.contact-list a:hover{text-decoration:underline}
+form{background:rgba(255,255,255,.1);padding:28px;border-radius:var(--radius)}
+input,textarea{width:100%;padding:13px 16px;margin-bottom:14px;border:0;border-radius:10px;font-family:inherit;font-size:.95rem;outline:none}
+textarea{min-height:120px;resize:vertical}
+form .btn{background:#fff;color:var(--navy);border-color:#fff}
+form .btn:hover{background:var(--lavender)}
+footer{background:#14174a;color:#b9bce6;text-align:center;padding:22px;font-size:.88rem}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(30px);transition:.8s}
+.reveal.show{opacity:1;transform:none}
+
+@media(max-width:860px){
+  .hero-grid,.about-grid,.edu-grid,.contact-grid{grid-template-columns:1fr}
+  .photo-wrap{order:-1}
+  .photo{width:220px;height:220px}
+  .menu-btn{display:block}
+  .nav-links{position:absolute;top:70px;left:0;width:100%;background:#fff;flex-direction:column;gap:0;display:none;border-bottom:1px solid var(--lavender)}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:14px 5%}
+  section{padding:70px 0}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a href="#home" class="logo">QURATULAIN</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#badges">Badges</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <small>Hello, I'm</small>
+      <h1>Quratulain</h1>
+      <h2>Python Developer | AI/ML Developer | Backend Developer</h2>
+      <p>I build practical software with Python and modern web technologies, from AI-powered tools and data-driven apps to APIs and backend systems. I also teach Python and AI to the next generation of developers.</p>
+      <div class="btns">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="#contact" class="btn btn-outline">Contact Me</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>7+</b><span>Projects</span></div>
+        <div class="stat"><b>Silver</b><span>AI Seekho / Google Tier</span></div>
+        <div class="stat"><b>BSc CS</b><span>University of the Punjab</span></div>
+      </div>
+    </div>
+    <div class="photo-wrap">
+      <!-- Put your photo in the same folder and name it profile.jpg -->
+      <div class="photo">
+        <img style="border-image-outset: 0cm; object-fit: cover; object-position: top;" src="profile.jpg" alt="Quratulain" onerror="this.remove();this.parentNode.textContent='Q'">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container about-grid">
+    <div class="reveal">
+      <div class="bar"></div>
+      <h2 class="section-title">Professional Summary</h2>
+      <p style="margin-top:20px">Python Developer and AI Instructor with a background in Computer Science, Artificial Intelligence, data analysis, full-stack development, and WordPress development.</p>
+      <p>Experienced in building practical software solutions using Python and modern web technologies, with hands-on experience in AI projects, data-driven applications, APIs, and backend systems.</p>
+      <p>Participated in technical and AI challenges and achieved <strong>Silver Tier</strong> recognition through AI Seekho / Google developer activities. Passionate about creating scalable Python applications and innovative AI-powered solutions.</p>
+    </div>
+    <div class="info-card reveal">
+      <ul>
+        <li><strong>Location</strong> Lahore, Pakistan</li>
+        <li><strong>Email</strong> <a href="mailto:aineriaz3@gmail.com">aineriaz3@gmail.com</a></li>
+        <li><strong>Phone</strong> 0313-4033089</li>
+        <li><strong>Languages</strong> English, Urdu</li>
+        <li><strong>Focus</strong> Python, AI/ML, Backend</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <div class="container">
+    <div class="bar"></div>
+    <h2 class="section-title">Skills &amp; Expertise</h2>
+    <p class="section-sub">Technologies and tools I work with</p>
+
+    <div class="skill-cards">
+      <div class="card reveal"><h3>Programming Languages</h3><div class="tags"><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">PHP</span><span class="tag">HTML5</span><span class="tag">CSS3</span></div></div>
+      <div class="card reveal"><h3>Python &amp; Backend</h3><div class="tags"><span class="tag">FastAPI</span><span class="tag">Streamlit</span><span class="tag">REST APIs</span><span class="tag">OOP</span><span class="tag">API Integration</span></div></div>
+      <div class="card reveal"><h3>Data &amp; AI</h3><div class="tags"><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Data Analysis</span><span class="tag">Data Visualization</span><span class="tag">Machine Learning (Basics)</span><span class="tag">AI Tools</span></div></div>
+      <div class="card reveal"><h3>Databases</h3><div class="tags"><span class="tag">MySQL</span><span class="tag">SQL</span></div></div>
+      <div class="card reveal"><h3>Web Development</h3><div class="tags"><span class="tag">WordPress</span><span class="tag">Bootstrap</span><span class="tag">Tailwind CSS</span><span class="tag">jQuery</span></div></div>
+      <div class="card reveal"><h3>Tools &amp; Platforms</h3><div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">VS Code</span><span class="tag">Jupyter Notebook</span></div></div>
+      <div class="card reveal"><h3>Cloud / AI</h3><div class="tags"><span class="tag">Microsoft Azure AI Fundamentals</span></div></div>
+      <div class="card reveal"><h3>Soft Skills</h3><div class="tags"><span class="tag">Problem Solving</span><span class="tag">Debugging</span><span class="tag">Technical Documentation</span><span class="tag">Teaching &amp; Mentoring</span></div></div>
+    </div>
+
+    <h3 class="sub-title">Expertise Levels</h3>
+    <div class="expertise" id="expertise"></div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="bar"></div>
+    <h2 class="section-title">Professional Experience</h2>
+    <p class="section-sub">Teaching, building, and shipping</p>
+    <div class="timeline">
+      <div class="job reveal">
+        <h3>AI Instructor / Python &amp; Web Development Instructor</h3>
+        <div class="org">Tech Skill Vocational Institute</div>
+        <ul>
+          <li>Teach Python, Artificial Intelligence, programming and web development concepts.</li>
+          <li>Develop hands-on programming tasks and guide students in implementing projects.</li>
+          <li>Explain programming fundamentals, AI concepts, databases and web technologies.</li>
+          <li>Mentor students in project development, debugging and problem solving.</li>
+        </ul>
+      </div>
+      <div class="job reveal">
+        <h3>Full-Stack &amp; WordPress Developer</h3>
+        <div class="org">Independent / Project-Based</div>
+        <ul>
+          <li>Develop websites and web applications using HTML, CSS, JavaScript, PHP, MySQL and WordPress.</li>
+          <li>Build responsive interfaces and database-driven applications.</li>
+          <li>Customize WordPress websites according to project requirements.</li>
+          <li>Work on AI-powered and Python-based application development.</li>
+          <li>Deploy selected Streamlit applications for practical use and demonstration.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="container">
+    <div class="bar"></div>
+    <h2 class="section-title">Projects</h2>
+    <p class="section-sub">Portfolio / development goals</p>
+
+    <div class="filters">
+      <button class="filter active" data-f="all">All</button>
+      <button class="filter" data-f="ai">AI</button>
+      <button class="filter" data-f="data">Data</button>
+      <button class="filter" data-f="backend">Backend</button>
+      <button class="filter" data-f="other">Other</button>
+    </div>
+
+    <div class="project-grid">
+      <article class="project reveal" data-c="ai backend">
+        <span class="num">1</span>
+        <h3>AI Business Operations Assistant</h3>
+        <p>Business analytics tool for sales, customers and performance insights.</p>
+        <div class="feat"><strong>Features:</strong> data cleaning, KPI dashboard, natural language queries, PDF/CSV export.</div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Streamlit</span><span class="tag">FastAPI</span><span class="tag">AI</span></div>
+        <div class="links">
+          <a class="plink live" href="https://btr5xbxgnzweayzkynp3kg.streamlit.app/" target="_blank" rel="noopener">🚀 Live App</a>
+          <a class="plink code" href="https://github.com/itskilldev/AI-Business-Assisstence" target="_blank" rel="noopener">💻 GitHub</a>
+        </div>
+      </article>
+
+      <article class="project reveal" data-c="data ai">
+        <span class="num">2</span>
+        <h3>Customer Sales Analysis &amp; Prediction</h3>
+        <p>Data analysis and ML model for sales prediction and customer insights.</p>
+        <div class="feat">Includes EDA, visualization, model training and evaluation.</div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Matplotlib</span><span class="tag">Scikit-learn</span></div>
+        <div class="links">
+          <a class="plink live" href="https://customer-sale-prediction-and-anaylsis-uymsm5fwzpbivyjy4pucrs.streamlit.app/" target="_blank" rel="noopener">🚀 Live App</a>
+          <a class="plink code" href="https://github.com/itskilldev/Customer-Sale-prediction-and-anaylsis" target="_blank" rel="noopener">💻 GitHub</a>
+        </div>
+      </article>
+
+      <article class="project reveal" data-c="backend ai">
+        <span class="num">3</span>
+        <h3>FastAPI AI Application</h3>
+        <p>REST API backend with AI integration and database.</p>
+        <div class="feat"><strong>Features:</strong> authentication, CRUD, deployment (Docker).</div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span></div>
+        <div class="links">
+          <a class="plink live" href="https://github.com/itskilldev/fast-api-application" target="_blank" rel="noopener">🚀 Live App</a>
+          <a class="plink code" href="https://github.com/itskilldev/fast-api-application" target="_blank" rel="noopener">💻 GitHub</a>
+        </div>
+      </article>
+
+      <article class="project reveal" data-c="ai backend">
+        <span class="num">4</span>
+        <h3>Crisis Intelligence &amp; Response Orchestrator (CIRO)</h3>
+        <span class="badge">🥈 AI Seekho / Google Challenge: Silver Tier</span>
+        <p>AI-driven system for crisis detection, classification and response.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">AI Agents</span><span class="tag">APIs</span><span class="tag">React/PWA</span></div>
+        <div class="links">
+          <a class="plink live" href="https://github.com/itskilldev/CRIS-SYSTEM" target="_blank" rel="noopener">🚀 GitHub</a>
+          <a class="plink code" href="https://drive.google.com/file/d/1gNqx9pFcE3wn8EstCBly6vxzP4qb0uaY/view?usp=drive_link" target="_blank" rel="noopener">💻 Google Drive
+          </a>
+        </div>
+      </article>
+
+      <article class="project reveal" data-c="data other">
+        <span class="num">5</span>
+        <h3>Blockchain 51% Attack Simulation</h3>
+        <p>Simulation framework to analyze 51% attacks and network protection.</p>
+        <div class="feat">Includes data visualization and attack success analysis.</div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Blockchain</span><span class="tag">Simulation</span><span class="tag">Data Analysis</span></div>
+        <div class="links">
+          
+          <a class="plink code" href="https://github.com/itskilldev/blockchain-51-attack-simulation/upload" target="_blank" rel="noopener">💻 GitHub</a>
+        </div>
+      </article>
+
+      <article class="project reveal" data-c="other">
+        <span class="num">6</span>
+        <h3>Q-AGENT</h3>
+        <p>Artificial Intelligence / AI Automation</p>
+        <div class="feat">In Development</div>
+        <div class="tags"><span class="tag">Autonomous AI Agent</span><span class="tag">Smart Task Automation</span><span class="tag">Computer & Web Control</span></div>
+        <div class="links">
+          <a class="plink live" href="https://your-queen-lang-demo.com" target="_blank" rel="noopener">🚀 Live App — Coming Soon</a>
+          <a class="plink code" href="https://github.com/yourusername/queen-lang" target="_blank" rel="noopener">💻 GitHub-Add when the repository is ready</a>
+        </div>
+      </article>
+
+      <article class="project reveal" data-c="ai">
+        <span class="num">7</span>
+        <h3>AI Image Generation Application</h3>
+        <p>Interactive image generation tool using AI models.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">AI</span><span class="tag">Streamlit</span></div>
+        <div class="links">
+          <a class="plink live" href="https://imagegenerate-ncnrpxb5yn8oefyzkbhsdl.streamlit.app/" target="_blank" rel="noopener">🚀 Live App</a>
+          <a class="plink code" href="https://github.com/itskilldev/image.generate" target="_blank" rel="noopener">💻 GitHub</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CREDLY BADGES -->
+<section id="badges">
+  <div class="container">
+    <div class="bar"></div>
+    <h2 class="section-title">Credly Badges</h2>
+    <p class="section-sub">Verified digital credentials</p>
+    <!-- Save badge images in a "badges" folder with the file names used below -->
+    <div class="badge-grid">
+      <div class="badge-card reveal">
+        <div class="badge-img">
+          <img src="genai.png" alt="Develop GenAI Apps with Gemini and Streamlit Skill Badge" onerror="this.outerHTML='<div class=badge-fallback>🏅</div>'">
+        </div>
+        <h3>Develop GenAI Apps with Gemini and Streamlit Skill Badge</h3>
+        <div class="issuer">Google Cloud</div>
+        <div class="issued">Issued Apr 18, 2026</div>
+        <a class="plink code" href="https://www.credly.com/users/aine-riaz" target="_blank" rel="noopener">View on Credly</a>
+      </div>
+      <div class="badge-card reveal">
+        <div class="badge-img">
+          <img src="data.jpg" alt="Introduction to Data Science, Cisco Networking Academy" onerror="this.outerHTML='<div class=badge-fallback>🏅</div>'">
+        </div>
+        <h3>Introduction to Data Science</h3>
+        <div class="issuer">Cisco</div>
+        <div class="issued">Issued Sep 26, 2026</div>
+        <a class="plink code" href="https://www.credly.com/users/aine-riaz" target="_blank" rel="noopener">View on Credly</a>
+      </div>
+      <div class="badge-card reveal">
+        <div class="badge-img">
+          <img src="prompt.png" alt="Prompt Design in Vertex AI Skill Badge" onerror="this.outerHTML='<div class=badge-fallback>🏅</div>'">
+        </div>
+        <h3>Prompt Design in Vertex AI Skill Badge</h3>
+        <div class="issuer">Google Cloud</div>
+        <div class="issued">Issued Apr 17, 2026</div>
+        <a class="plink code" href="https://www.credly.com/users/aine-riaz" target="_blank" rel="noopener">View on Credly</a>
+      </div>
+      <div class="badge-card reveal">
+        <div class="badge-img">
+          <img src="microsoft_azure_certificate_horizontal.jpg" alt="Microsoft Certified: Azure AI Fundamentals" onerror="this.outerHTML='<div class=badge-fallback>🏅</div>'">
+        </div>
+        <h3>Microsoft Certified: Azure AI Fundamentals</h3>
+        <div class="issuer">Microsoft</div>
+        <div class="issued">Score: 945 / 1000</div>
+        <a class="plink code" href="azure-certification.html">View Details &amp; Result</a>
+      </div>
+    </div>
+    <div class="center">
+      <a class="btn btn-primary" href="https://www.credly.com/users/aine-riaz" target="_blank" rel="noopener">View All on Credly</a>    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container edu-grid">
+    <div class="reveal">
+      <div class="bar"></div>
+      <h2 class="section-title">Education</h2>
+      <div style="margin-top:26px">
+                <div class="edu-item"><h4>BSc Computer Science</h4><span>Virtual University of Pakistan &nbsp; (2024-2027) | 3.86(CGPA)</span></div>
+        <div class="edu-item"><h4>BSc Computer Science</h4><span>University of the Punjab (2021 – 2023) | First Division</span></div>
+        <div class="edu-item"><h4>Full Stack Web Development</h4><span>University of Engineering &amp; Technology (2023)</span></div>
+        <div class="edu-item"><h4>WordPress Development</h4><span>Hadi-e-Learning (Certified Course)</span></div>
+        <div class="edu-item"><h4>Intermediate (ICS)</h4><span>Govt. Post Graduate College (2019 – 2021) | Grade A</span></div>
+        <div class="edu-item"><h4>Matriculation (Computer Science)</h4><span>Govt. High School, Baghbanpura Lahore (2017 – 2019) | Grade A+</span></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="bar"></div>
+      <h2 class="section-title">Certifications</h2>
+      <ul class="cert-list" style="margin-top:26px">
+        <li><strong>Microsoft Certified:</strong> Azure AI Fundamentals (945/1000) &nbsp;<a href="azure-certification.html" style="color:var(--indigo);font-weight:600;text-decoration:underline">View Details →</a></li>
+        <li>Introduction to Data Science, Cisco (Sep 26, 2026)</li>
+        <li>Develop GenAI Apps with Gemini and Streamlit, Google Cloud Skill Badge (Apr 18, 2026)</li>
+        <li>Prompt Design in Vertex AI, Google Cloud Skill Badge (Apr 17, 2026)</li>
+        <li>AI Seekho / Google Developer Challenge: Silver Tier</li>
+        <li>Full Stack Web Developer Certification</li>
+        <li>WordPress Development Certification</li>
+        <li>Credly: <a href="https://www.credly.com/users/aine-riaz" target="_blank" rel="noopener" style="color:var(--indigo);text-decoration:underline">public profile</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container contact-grid">
+    <div>
+      <div class="bar"></div>
+      <h2 class="section-title">Get In Touch</h2>
+      <p class="section-sub">Open to Python, AI and backend opportunities, collaborations and teaching.</p>
+      <ul class="contact-list">
+        <li><span class="ic">📞</span><a href="tel:03134033089">0313-4033089</a></li>
+        <li><span class="ic">✉️</span><a href="mailto:redwq123@gmail.com">redwq123@gmail.com</a></li>
+        <li><span class="ic">📍</span>Lahore, Pakistan</li>
+        <li><span class="ic">🐙</span><a href="https://github.com/itskilldev/image.generate" target="_blank" rel="noopener">github.com/itskilldev</a></li>
+        <li><span class="ic">💼</span><a href="https://www.linkedin.com/in/quratulain-riaz-759a01398" target="_blank" rel="noopener">linkedin.com/in/quratulain-riaz</a></li>
+        <li><span class="ic">🎖️</span><a href="https://www.credly.com/users/aine-riaz" target="_blank" rel="noopener">credly.com/aine-riaz</a></li>
+      </ul>
+    </div>
+    <!-- Opens the visitor's email app with the message pre-filled -->
+   <form id="contactForm">
+  <input type="hidden" name="access_key" value="1430d6ed-9401-4c1b-aed5-af1a7a91584f">
+  <input type="hidden" name="subject" value="New message from Portfolio">
+  <input type="checkbox" name="botcheck" style="display:none"> <!-- spam se bachao -->
+
+  <input type="text" id="name" name="name" placeholder="Your Name" required>
+  <input type="email" id="email" name="email" placeholder="Your Email" required>
+  <textarea id="msg" name="message" placeholder="Your Message" required></textarea>
+
+  <button type="submit" class="btn" id="sendBtn">Send Message</button>
+  <p id="formStatus" style="margin-top:10px"></p>
+</form>
+  </div>
+</section>
+
+<footer>© <span id="year"></span> Quratulain. Built with HTML, CSS &amp; JavaScript.</footer>
+
+<script>
+// Mobile menu
+const menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
+menuBtn.onclick=()=>navLinks.classList.toggle('open');
+navLinks.querySelectorAll('a').forEach(a=>a.onclick=()=>navLinks.classList.remove('open'));
+
+// Expertise bars
+const expertise=[
+  ["Communication Skills",93],["Creativity",87],["Graphic Designing",88],
+  ["Website Development",85],["UI/UX Designing",92],["Video Editing",78],
+  ["MS Word & MS Excel",80],["WordPress Development",84],["AI Automation",96],["Data Analysis",86]
+];
+const exp=document.getElementById('expertise');
+exp.innerHTML=expertise.map(([n,v])=>`
+  <div class="bar-row"><div class="top"><span>${n}</span><span>${v}%</span></div>
+  <div class="track"><div class="fill" data-w="${v}"></div></div></div>`).join('');
+
+// Scroll reveal + bar animation
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}
+}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+const barIo=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){
+    e.target.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%');
+    barIo.unobserve(e.target);
+  }
+}),{threshold:.3});
+barIo.observe(exp);
+
+// Project filter
+document.querySelectorAll('.filter').forEach(btn=>btn.onclick=()=>{
+  document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const f=btn.dataset.f;
+  document.querySelectorAll('.project').forEach(p=>{
+    p.classList.toggle('hidden',!(f==='all'||p.dataset.c.split(' ').includes(f)));
+  });
+});
+
+// Contact form -> mailto
+// Contact form -> Web3Forms (seedha inbox mein)
+const form = document.getElementById('contactForm');
+form.onsubmit = async e => {
+  e.preventDefault();
+  const btn = document.getElementById('sendBtn');
+  const status = document.getElementById('formStatus');
+  btn.disabled = true;
+  btn.textContent = 'Sending...';
+  status.textContent = '';
+
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(Object.fromEntries(new FormData(form)))
+    });
+    const data = await res.json();
+    if (!data.success) throw new Error(data.message);
+    status.textContent = '✅ Message send . Thanks!';
+    form.reset();
+  } catch (err) {
+    status.textContent = '❌ Message not send .Please Try Again .';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Send Message';
+  }
+};
+
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
